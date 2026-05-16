@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site';
+import ProjectCard from './ProjectCard.astro';
+
+const { projects } = site;
+---
+<section id="projects" class="relative z-10 pt-[140px] px-11 pb-[100px] max-[720px]:pt-[100px] max-[720px]:px-[18px] max-[720px]:pb-[70px]">
+  <div class="max-w-section mx-auto">
+    <header class="reveal flex justify-between items-baseline pb-[18px] mb-14 border-b border-line max-[720px]:mb-9">
+      <div class="font-mono text-[12px] tracking-wide-2 text-accent">{projects.label}</div>
+      <div class="font-mono text-[11px] tracking-wide-12 text-dim">{projects.index}</div>
+    </header>
+
+    <div class="flex flex-col gap-7">
+      <ProjectCard />
+
+      {projects.placeholders.map((ph) => (
+        <div class="reveal border border-dashed border-line rounded-card py-[22px] px-7 font-mono text-[12.5px] text-dim flex justify-between items-center">
+          <div>
+            <span class="text-muted mr-3">{`{ ${ph.slot} }`}</span>{ph.label}
+          </div>
+          <span class="text-accent text-[11px] tracking-wide-10">{ph.tag}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

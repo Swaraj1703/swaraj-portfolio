@@ -1,0 +1,37 @@
+---
+import { site } from '../data/site';
+import Segments from './Segments.astro';
+
+const { about } = site;
+---
+<section id="about" class="relative z-10 pt-[140px] px-11 pb-[100px] max-[720px]:pt-[100px] max-[720px]:px-[18px] max-[720px]:pb-[70px]">
+  <div class="max-w-section mx-auto">
+    <header class="reveal flex justify-between items-baseline pb-[18px] mb-14 border-b border-line max-[720px]:mb-9">
+      <div class="font-mono text-[12px] tracking-wide-2 text-accent">{about.label}</div>
+      <div class="font-mono text-[11px] tracking-wide-12 text-dim">{about.index}</div>
+    </header>
+
+    <div class="grid grid-cols-[1.45fr_1fr] gap-[72px] items-start max-[720px]:grid-cols-1 max-[720px]:gap-8">
+      <div class="reveal">
+        {about.paragraphs.map((p) => (
+          <p class="font-sans text-[17px] leading-[1.65] text-muted mb-[22px] last:mb-0 [text-wrap:pretty]">
+            <Segments segments={p} emClass="text-fg not-italic" />
+          </p>
+        ))}
+      </div>
+
+      <aside class="reveal font-mono text-[12.5px] text-muted bg-[rgba(232,230,224,0.012)] border border-line rounded-[6px] px-[22px] py-1">
+        {about.meta.map((group, gi) => (
+          <div class={`py-4 ${gi < about.meta.length - 1 ? 'border-b border-line' : ''}`}>
+            {group.map((row) => (
+              <div class="flex justify-between gap-4 leading-[1.85]">
+                <span class="text-dim">{row.k}</span>
+                <span class={`${row.accent ? 'text-accent' : 'text-fg'} text-right`}>{row.v}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </aside>
+    </div>
+  </div>
+</section>

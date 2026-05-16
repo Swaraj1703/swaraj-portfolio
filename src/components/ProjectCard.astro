@@ -1,0 +1,49 @@
+---
+import { site } from '../data/site';
+import Segments from './Segments.astro';
+import Architecture from './Architecture.astro';
+
+const { featured } = site.projects;
+---
+<article class="reveal group relative border border-line rounded-card pt-[30px] px-9 pb-[34px] bg-[rgba(232,230,224,0.012)] transition-[border-color,background] duration-240 ease-default hover:border-line-strong hover:bg-[rgba(232,230,224,0.02)] max-[720px]:pt-6 max-[720px]:px-[22px] max-[720px]:pb-[26px]">
+  <div class="flex justify-between gap-6 items-center font-mono text-[11px] text-dim tracking-wide-5">
+    <div class="inline-flex items-center gap-[10px]">
+      <span class="w-[6px] h-[6px] rounded-pill bg-accent shadow-[0_0_8px_var(--accent)]"></span>
+      <span>{featured.statusText}</span>
+    </div>
+    <div>{featured.period}</div>
+  </div>
+
+  <h3 class="font-sans font-medium text-[26px] tracking-tighter-2 text-fg mt-4 mb-[10px] flex items-baseline gap-3 max-[720px]:text-[22px]">
+    <span class="font-mono text-accent text-[14px] font-normal">{`{ ${featured.slot} }`}</span>
+    {featured.title}
+  </h3>
+
+  <p class="font-sans text-[15.5px] leading-[1.6] text-muted max-w-desc [text-wrap:pretty]">
+    <Segments segments={featured.description} />
+  </p>
+
+  <div class="flex flex-wrap gap-[6px] mt-[22px] mb-2">
+    {featured.stack.map((chip) => (
+      <span class="font-mono text-[11px] text-fg border border-line-strong px-2 py-[3px] rounded-chip bg-[rgba(232,230,224,0.02)]">{chip}</span>
+    ))}
+  </div>
+
+  <Architecture />
+
+  <div class="flex flex-wrap gap-6 mt-6 font-mono text-[12.5px]">
+    <a
+      href={featured.links.github}
+      target="_blank"
+      rel="noreferrer"
+      class="group/link inline-flex items-center gap-2 text-muted no-underline transition-colors duration-200 ease-default hover:text-fg"
+    >
+      <span class="text-accent inline-block transition-transform duration-220 ease-default group-hover/link:translate-x-1">→</span>
+      view on github
+    </a>
+    <a
+      href={featured.links.doc}
+      class="inline-flex items-center gap-2 text-muted no-underline transition-colors duration-200 ease-default hover:text-fg"
+    >read the design doc</a>
+  </div>
+</article>

@@ -1,0 +1,20 @@
+---
+import type { Segment } from '../data/site';
+
+export interface Props {
+  segments: Segment[];
+  emClass?: string;
+}
+
+const { segments, emClass = 'text-fg not-italic' } = Astro.props;
+---
+{
+  segments.map((seg) => {
+    if (typeof seg === 'string') return seg;
+    if ('em' in seg) return <span class={emClass}>{seg.em}</span>;
+    if ('mono' in seg) return <span class="mono-inline">{seg.mono}</span>;
+    if ('pill' in seg) return <span class="pill">{seg.pill}</span>;
+    if ('strong' in seg) return <strong class="text-fg font-medium">{seg.strong}</strong>;
+    return null;
+  })
+}

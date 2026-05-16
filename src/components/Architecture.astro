@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+const { architecture } = site.projects.featured;
+---
+<div class="arch" aria-label="mini-voyager architecture">
+  <div class="arch-flow">
+    {architecture.nodes.map((node, i) => (
+      <>
+        <div class="arch-node">
+          <span class="label">{node.label}</span>
+          <span class="sub">{node.sub}</span>
+        </div>
+        {i < architecture.nodes.length - 1 && <span class="arch-arrow">→</span>}
+      </>
+    ))}
+  </div>
+  <div class="arch-cap">{architecture.caption}</div>
+</div>

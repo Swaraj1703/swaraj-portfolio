@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site';
+const { identity, nav } = site;
+---
+<nav id="scrollNav" class="sticky-nav flex justify-between items-center py-[14px] px-11 font-mono text-[12px] max-[720px]:py-3 max-[720px]:px-[18px]" aria-hidden="true">
+  <div class="inline-flex items-baseline gap-[2px] text-fg text-[13px] font-medium tracking-tight-1">
+    <span>{identity.handleShort}</span><span class="text-accent">.</span>
+    <span class="text-dim ml-[10px] text-[11px] font-normal tracking-normal max-[720px]:hidden">{identity.metaLine}</span>
+  </div>
+  <ul class="flex gap-6 list-none max-[720px]:gap-[14px]">
+    {nav.map((item) => (
+      <li>
+        <a
+          href={`#${item.id}`}
+          data-nav={item.id}
+          class="nav-link text-muted no-underline transition-colors duration-180 ease-default hover:text-fg"
+        >
+          <span class="opacity-40 mr-1">/</span>{item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

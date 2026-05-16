@@ -1,0 +1,22 @@
+:root {
+  --bg: #0a0a0a;
+  --bg-soft: #111110;
+  --fg: #e8e6e0;
+  --muted: #9c9892;
+  --dim: #6b6863;
+  --accent: #7df9d9;
+  --line: rgba(232, 230, 224, 0.07);
+  --line-strong: rgba(232, 230, 224, 0.14);
+}
+
+html.light-mode-preload body,
+body.light {
+  --bg: #f5f3ee;
+  --bg-soft: #ecebe6;
+  --fg: #1a1a17;
+  --muted: #5a574f;
+  --dim: #8c8a83;
+  --accent: #1b9a78;
+  --line: rgba(20, 20, 18, 0.08);
+  --line-strong: rgba(20, 20, 18, 0.16);
+}

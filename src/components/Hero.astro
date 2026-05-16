@@ -1,0 +1,86 @@
+---
+import { site } from '../data/site';
+import Crosshairs from './Crosshairs.astro';
+import Nav from './Nav.astro';
+import Segments from './Segments.astro';
+import Typewriter from './Typewriter.tsx';
+
+const { hero, identity } = site;
+---
+<section
+  id="hero"
+  class="relative z-10 h-screen grid grid-rows-[auto_1fr_auto] pt-7 px-11 pb-[26px] pointer-events-none [&>*]:pointer-events-auto max-[720px]:p-[18px]"
+>
+  <Crosshairs />
+  <Nav />
+
+  <main class="flex flex-col items-center justify-center text-center gap-[26px] relative">
+    <div class="fade-up d2 inline-flex items-center gap-2 min-h-4 font-mono text-[12px] tracking-wide-2 text-accent">
+      <span class="w-4 h-px bg-accent opacity-50"></span>
+      <Typewriter client:load phrases={hero.phrases} prefix="// " />
+    </div>
+
+    <h1 class="fade-up d3 font-sans font-medium text-hero-name text-fg max-[720px]:text-[38px]">
+      {identity.name}
+    </h1>
+
+    <p class="fade-up d4 max-w-prose font-sans font-normal text-[16.5px] leading-[1.55] text-muted [text-wrap:pretty]">
+      <Segments segments={hero.tagline} emClass="text-fg not-italic" />
+    </p>
+
+    <div class="fade-up d5 flex items-center gap-7 mt-2 font-mono text-[13px] max-[720px]:flex-wrap max-[720px]:gap-4">
+      <a
+        href="#projects"
+        class="group inline-flex items-center gap-2 text-fg no-underline transition-colors duration-180 ease-default"
+      >
+        <span class="text-accent inline-block transition-transform duration-220 ease-default group-hover:translate-x-1">→</span>
+        projects
+      </a>
+      <span class="w-px h-3 bg-line-strong" aria-hidden="true"></span>
+      <a
+        href={identity.github}
+        target="_blank"
+        rel="noreferrer"
+        class="inline-flex items-center gap-2 text-muted no-underline transition-colors duration-180 ease-default hover:text-fg"
+      >github</a>
+      <a
+        href={`mailto:${identity.email}`}
+        class="inline-flex items-center gap-2 text-muted no-underline transition-colors duration-180 ease-default hover:text-fg"
+      >email</a>
+    </div>
+
+    <div
+      id="scrollHint"
+      class="absolute left-1/2 -translate-x-1/2 bottom-[9vh] inline-flex flex-col items-center gap-2 font-mono text-[10.5px] tracking-wide-10 lowercase text-dim opacity-0 transition-opacity duration-[600ms]"
+    >
+      <span>scroll</span>
+      <span class="scroll-hint-line"></span>
+    </div>
+  </main>
+
+  <footer class="flex justify-between items-end font-mono text-[11px] text-muted">
+    <div class="fade-up d6 flex items-center gap-[10px]">
+      <span
+        class="w-[6px] h-[6px] rounded-pill bg-accent shadow-[0_0_10px_var(--accent)] animate-pulse"
+      ></span>
+      <span>
+        <span class="text-dim mr-[6px]">{hero.statusKey}</span>{hero.status}
+      </span>
+    </div>
+    <div class="fade-up d7 text-right leading-[1.65] text-muted max-[720px]:text-[10.5px]">
+      <div class="flex gap-2 justify-end">
+        <span class="text-dim w-7 text-left">{hero.locStamp.k}</span>
+        <span>{hero.locStamp.v}</span>
+      </div>
+      <div class="flex gap-2 justify-end">
+        <span class="text-dim w-7 text-left">{hero.envStamp.k}</span>
+        <a
+          href={hero.envStamp.href}
+          target="_blank"
+          rel="noreferrer"
+          class="text-muted no-underline transition-colors duration-180 ease-default hover:text-fg"
+        >{hero.envStamp.v}</a>
+      </div>
+    </div>
+  </footer>
+</section>

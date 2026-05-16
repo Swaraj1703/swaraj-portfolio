@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+import Segments from './Segments.astro';
+
+const { contact } = site;
+---
+<section id="contact" class="relative z-10 pt-[140px] px-11 pb-[100px] max-[720px]:pt-[100px] max-[720px]:px-[18px] max-[720px]:pb-[70px]">
+  <div class="max-w-section mx-auto">
+    <header class="reveal flex justify-between items-baseline pb-[18px] mb-14 border-b border-line max-[720px]:mb-9">
+      <div class="font-mono text-[12px] tracking-wide-2 text-accent">{contact.label}</div>
+      <div class="font-mono text-[11px] tracking-wide-12 text-dim">{contact.index}</div>
+    </header>
+
+    <h2 class="reveal group font-sans font-medium text-contact-line text-fg my-3 mb-14 max-w-contact [text-wrap:balance]">
+      <Segments segments={contact.intro} emClass="em-underline" />
+      <span class="text-accent inline-block transition-transform duration-280 ease-default group-hover:translate-x-2">→</span>
+    </h2>
+
+    <div class="grid grid-cols-3 gap-4 mt-2 max-[720px]:grid-cols-1">
+      {contact.cards.map((card) => (
+        <a
+          href={card.href}
+          target={card.external ? '_blank' : undefined}
+          rel={card.external ? 'noreferrer' : undefined}
+          class="reveal group/card font-mono border border-line rounded-[6px] pt-[22px] px-[22px] pb-6 no-underline flex flex-col gap-[10px] bg-[rgba(232,230,224,0.008)] transition-[border-color,transform,background] duration-240 ease-default hover:border-line-strong hover:-translate-y-[2px] hover:bg-[rgba(232,230,224,0.02)]"
+        >
+          <div class="flex justify-between items-center">
+            <span class="text-[11px] text-dim tracking-wide-8">{`// ${card.key}`}</span>
+            <span class="text-muted transition-[transform,color] duration-220 ease-default group-hover/card:text-accent group-hover/card:translate-x-1">→</span>
+          </div>
+          <span class="text-[13.5px] text-fg">{card.value}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

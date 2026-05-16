@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ParticleField from '../components/ParticleField.tsx';
+import ScrollNav from '../components/ScrollNav.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Projects from '../components/Projects.astro';
+import Experience from '../components/Experience.astro';
+import Contact from '../components/Contact.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<BaseLayout>
+  <ParticleField client:load />
+  <ScrollNav />
+  <Hero />
+  <About />
+  <Projects />
+  <Experience />
+  <Contact />
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  import '../scripts/site.client.ts';
+</script>

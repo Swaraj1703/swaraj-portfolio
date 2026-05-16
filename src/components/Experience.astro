@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site';
+import ExperienceItem from './ExperienceItem.astro';
+
+const { experience } = site;
+---
+<section id="experience" class="relative z-10 pt-[140px] px-11 pb-[100px] max-[720px]:pt-[100px] max-[720px]:px-[18px] max-[720px]:pb-[70px]">
+  <div class="max-w-section mx-auto">
+    <header class="reveal flex justify-between items-baseline pb-[18px] mb-14 border-b border-line max-[720px]:mb-9">
+      <div class="font-mono text-[12px] tracking-wide-2 text-accent">{experience.label}</div>
+      <div class="font-mono text-[11px] tracking-wide-12 text-dim">{experience.index}</div>
+    </header>
+
+    <div class="flex flex-col">
+      {experience.items.map((item, i) => (
+        <ExperienceItem
+          current={item.current}
+          when={item.when}
+          role={item.role}
+          company={item.company}
+          companyLocation={item.companyLocation}
+          bullets={item.bullets}
+          stack={item.stack}
+          last={i === experience.items.length - 1}
+        />
+      ))}
+    </div>
+  </div>
+</section>

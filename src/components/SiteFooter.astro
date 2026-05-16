@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+const { footer } = site;
+---
+<footer class="relative z-10 border-t border-line mt-[100px] py-[26px] px-11 flex justify-between items-center gap-6 flex-wrap font-mono text-[11px] text-dim max-[720px]:flex-col max-[720px]:items-start max-[720px]:gap-4 max-[720px]:px-[18px] max-[720px]:py-6">
+  <div>{footer.left}</div>
+  <div class="flex gap-[22px] flex-wrap items-center">
+    <span><span class="text-dim mr-[6px]">build</span><span class="text-muted">{footer.build}</span></span>
+    <span><span class="text-dim mr-[6px]">stack</span><span class="text-muted">{footer.stack}</span></span>
+    <a href="#hero" class="text-accent no-underline transition-colors duration-200 ease-default hover:text-fg">{footer.topLabel}</a>
+  </div>
+</footer>

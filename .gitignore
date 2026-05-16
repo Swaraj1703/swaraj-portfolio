@@ -1,0 +1,14 @@
+node_modules
+dist
+.astro
+.env
+.env.*
+!.env.example
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# Design handoff bundle (not part of the production site)
+design-handoff/

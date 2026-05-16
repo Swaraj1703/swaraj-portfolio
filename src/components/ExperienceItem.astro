@@ -1,0 +1,52 @@
+---
+export interface Props {
+  current: boolean;
+  when: string;
+  role: string;
+  company: string;
+  companyLocation?: string;
+  bullets: string[];
+  stack: string[];
+  last: boolean;
+}
+
+const { current, when, role, company, companyLocation = '', bullets, stack, last } = Astro.props;
+---
+<article
+  class:list={[
+    'reveal grid grid-cols-[180px_1fr] gap-10 py-8 border-b border-line first:pt-2 max-[720px]:grid-cols-1 max-[720px]:gap-[14px] max-[720px]:py-6',
+    last ? 'last:border-b-0' : '',
+  ]}
+>
+  <div class="font-mono text-[12px] text-muted pt-2 leading-[1.7] max-[720px]:pt-0">
+    {current && (
+      <span class="inline-flex items-center gap-[6px] mb-1 text-[11px] tracking-wide-5 text-accent">
+        <span class="w-[6px] h-[6px] rounded-pill bg-accent shadow-[0_0_8px_var(--accent)] animate-pulse"></span>
+        current
+      </span>
+    )}
+    <div>{when}</div>
+  </div>
+
+  <div>
+    <h3 class="font-sans font-medium text-[20px] tracking-tight-2 text-fg">{role}</h3>
+    <div class="font-mono text-[12.5px] text-muted mt-[6px] inline-flex items-center gap-2">
+      <span class="text-accent">→</span>
+      <span>{companyLocation ? `${company} · ${companyLocation}` : company}</span>
+    </div>
+
+    <ul class="list-none mt-4 flex flex-col gap-[9px]">
+      {bullets.map((b) => (
+        <li class="relative pl-5 font-sans text-[15.5px] leading-[1.55] text-muted [text-wrap:pretty] before:content-['—'] before:absolute before:left-0 before:text-dim">
+          {b}
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex flex-wrap gap-[6px] mt-[18px]">
+      {stack.map((chip) => (
+        <span class="font-mono text-[11px] text-muted border border-line px-2 py-[3px] rounded-[3px] bg-[rgba(232,230,224,0.01)]">{chip}</span>
+      ))}
+    </div>
+  </div>
+</article>
